@@ -70,13 +70,24 @@ async function uploadImage() {
             downloadData = JSON.parse(downloadData.body);
         }
         
-        resized.src = downloadData.downloadUrl;
-        resized.style.display = "block";
+       console.log("Download URL:", downloadData.downloadUrl);
 
-        downloadBtn.href = downloadData.downloadUrl;
+resized.onload = () => {
+    console.log("✅ Image loaded successfully");
+    status.innerHTML = "✅ Resize Completed";
+};
 
-        status.innerHTML = "✅ Resize Completed";
+resized.onerror = () => {
+    console.log("❌ Image failed to load");
+    console.log(downloadData.downloadUrl);
+    status.innerHTML = "❌ Unable to display image";
+};
 
+// Prevent browser cache
+resized.src = downloadData.downloadUrl + "&t=" + Date.now();
+resized.style.display = "block";
+
+downloadBtn.href = downloadData.downloadUrl;
     } catch (error) {
 
         console.error(error);
